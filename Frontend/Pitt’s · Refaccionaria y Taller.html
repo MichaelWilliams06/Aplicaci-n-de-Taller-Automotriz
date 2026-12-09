@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pitt’s · Refaccionaria y Taller</title>
+<style>
+:root{--bg:#fff;--soft:#f5f5f5;--warm:#fffaf0;--text:#1a1a1a;--muted:#5a5a5a;--border:#e0e0e0;
+--red:#d62027;--yellow:#ffd500;--yellow-h:#e6c000;--blue:#0084ce;--green:#00892b;
+--pill:9999px;--card:16px;--brick:0 4px 0 rgba(0,0,0,.18);--pressed:0 1px 0 rgba(0,0,0,.18);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--soft:#1a1e24;--warm:#1f1d17;--text:#f2f2f2;--muted:#a8adb5;--border:#2c313a}}
+:root[data-theme="dark"]{--bg:#121417;--soft:#1a1e24;--warm:#1f1d17;--text:#f2f2f2;--muted:#a8adb5;--border:#2c313a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Avenir Next Rounded","VAG Rounded","Avenir Next","Helvetica Neue",-apple-system,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.logo{background:var(--red);color:var(--yellow);font-weight:900;padding:6px 12px;border:2px solid #000;border-radius:4px;letter-spacing:-.02em;box-shadow:var(--brick)}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto;min-width:240px}
+nav a{padding:8px 14px;border-radius:var(--pill);font-weight:800;color:var(--text);text-decoration:none;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--yellow);color:#1a1a1a}
+.role{background:var(--soft);border:2px solid var(--border);border-radius:var(--pill);padding:6px 12px;font-weight:700}
+.api-pill{font-size:12px;font-weight:800;padding:4px 10px;border-radius:var(--pill);background:var(--soft);border:1px solid var(--border)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.1;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.btn{background:var(--yellow);color:#1a1a1a;font-weight:800;padding:10px 20px;border-radius:var(--pill);box-shadow:var(--brick);transition:150ms}
+.btn:hover{background:var(--yellow-h)}
+.btn:active{transform:translateY(3px);box-shadow:var(--pressed)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--text);box-shadow:none;padding:6px 14px}
+.btn.sm{padding:6px 14px;font-size:13px}
+.bar{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+input,select{background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:9px 12px;width:100%}
+.search{max-width:320px;border-radius:var(--pill)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.stat{border-radius:var(--card);padding:16px;color:#fff;box-shadow:var(--brick)}
+.stat b{display:block;font-size:34px;font-weight:900;line-height:1.1}
+.stat.y{color:#1a1a1a}
+.panel{background:var(--warm);border-radius:var(--card);padding:16px;margin-bottom:16px}
+.panel h2{margin:0 0 8px;font-size:18px;font-weight:900}
+.wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{background:var(--soft);font-size:13px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;color:#fff;font-weight:800;font-size:12px;padding:2px 10px;border-radius:var(--pill)}
+.badge.y{color:#1a1a1a}
+dialog{border:0;border-radius:24px;padding:24px;width:min(480px,92vw);background:var(--bg);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-weight:700;margin-bottom:4px;font-size:14px}
+.err{color:var(--red);font-weight:700;margin:0 0 10px;min-height:1.2em}
+.acts{display:flex;gap:8px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:var(--pill);opacity:0;transition:opacity 240ms;z-index:30;pointer-events:none}
+.toast.show{opacity:1}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">PITT’S</span>
+  <nav id="nav" aria-label="Módulos"></nav>
+  <span class="api-pill" id="apiStatus">Conectando…</span>
+  <label class="role">Rol:
+    <select id="role" style="width:auto;border:0;padding:0 4px;background:transparent;font-weight:800">
+      <option value="admin">Administrador</option><option value="mostrador">Mostrador</option><option value="mecanico">Mecánico</option>
+    </select>
+  </label>
+</header>
+<main id="app"></main>
+<dialog id="dlg"><form id="frm" method="dialog"><h2 id="dt" style="margin:0 0 14px;font-weight:900"></h2><div id="fields"></div><p class="err" id="err" role="alert"></p><div class="acts"><button type="button" class="btn ghost" id="cancel">Cancelar</button><button type="submit" class="btn">Guardar</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var API_URL="http://127.0.0.1:8000",KEY="pitts_v1",IVA=0.16,TC=17.5,online=false;
+function seed(){return{
+ clientes:[{dni:101,nombre:"Luis Alberto",ap:"Ramírez",am:"Soto",calle:"Av. Tecnológico",numero:"1200",cp:"32500"},{dni:102,nombre:"María Fernanda",ap:"Gómez",am:"Ruiz",calle:"Calle Pino",numero:"45",cp:"32310"}],
+ vehiculos:[{matricula:2001,dni:101,modelo:"Tsuru",anio:"2012",color:"Blanco"},{matricula:2002,dni:102,modelo:"Versa",anio:"2018",color:"Rojo"}],
+ mecanicos:[{id:1,nombre:"Jorge",ap:"Pérez",am:"Luna",celular:"6561234567",disponible:"Sí"},{id:2,nombre:"Ana",ap:"Salas",am:"Mora",celular:"6569876543",disponible:"Sí"}],
+ repuestos:[{id:1,nombre:"Filtro de aceite",existencia:12},{id:2,nombre:"Balatas delanteras",existencia:3},{id:3,nombre:"Batería 12V",existencia:0},{id:4,nombre:"Bujías (juego)",existencia:8}],
+ servicios:[{id:1,fecha:"2026-11-16",matricula:2001,mecanico:1,descripcion:"Cambio de aceite y filtro",mano:350,repuesto:1,cant:1,estado:"Pendiente"}],
+ facturas:[]}}
+var D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D||!D.clientes)D=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mxn(n){return "$"+Number(n).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(function(){e.classList.remove("show")},2000)}
+function find(list,k,v){return D[list].filter(function(x){return String(x[k])===String(v)})[0]}
+function cname(dni){var c=find("clientes","dni",dni);return c?c.nombre+" "+c.ap:"—"}
+function mname(id){var m=find("mecanicos","id",id);return m?m.nombre+" "+m.ap:"—"}
+
+async function apiReq(path,opts){
+ var res=await fetch(API_URL+path,Object.assign({headers:{"Content-Type":"application/json"}},opts||{}));
+ var data=await res.json().catch(function(){return{}});
+ if(!res.ok)throw new Error(data.detail||"Error en el servidor");
+ return data;
+}
+async function syncFromApi(){
+ try{
+  var r=await apiReq("/resumen");
+  D=r;online=true;save();
+  $("apiStatus").textContent="PostgreSQL · API";
+ }catch(e){
+  online=false;
+  $("apiStatus").textContent="Modo local";
+ }
+ render();
+}
+
+var PERM={admin:{},mostrador:{mecanicos:"r",facturas:"rw"},mecanico:{clientes:"r",vehiculos:"r",repuestos:"r",mecanicos:"r",facturas:""}};
+var role="admin";
+function acc(m){var p=PERM[role][m];return p===undefined?"rw":p}
+
+var M={
+ clientes:{t:"Clientes",pk:"dni",f:[
+  {k:"dni",l:"DNI",n:1},{k:"nombre",l:"Nombre(s)",max:50},{k:"ap",l:"Apellido paterno",max:50},{k:"am",l:"Apellido materno",max:50},
+  {k:"calle",l:"Calle",max:30},{k:"numero",l:"Número",max:5},{k:"cp",l:"Código postal",max:5}],
+  guard:function(r){return find("vehiculos","dni",r.dni)?"El cliente tiene vehículos registrados.":""}},
+ vehiculos:{t:"Vehículos",pk:"matricula",f:[
+  {k:"matricula",l:"Matrícula",n:1,top:32767},{k:"dni",l:"Propietario",n:1,o:function(){return D.clientes.map(function(c){return[c.dni,c.dni+" · "+c.nombre+" "+c.ap]})}},
+  {k:"modelo",l:"Modelo",max:20,opt:1},{k:"anio",l:"Año",max:4,opt:1},{k:"color",l:"Color",max:10,opt:1}],
+  guard:function(r){return find("servicios","matricula",r.matricula)?"El vehículo tiene servicios registrados.":""},
+  show:{dni:function(v){return cname(v)}}},
+ repuestos:{t:"Inventario",pk:"id",f:[
+  {k:"id",l:"Clave",n:1,top:32767},{k:"nombre",l:"Refacción",max:30},{k:"existencia",l:"Existencia",n:1,zero:1}],
+  guard:function(r){return D.servicios.some(function(s){return String(s.repuesto)===String(r.id)})?"La refacción se usa en servicios.":""},
+  show:{existencia:function(v){var c=v<=0?"var(--red)":v<=3?"var(--yellow)":"var(--green)";return'<span class="badge'+(v>0&&v<=3?" y":"")+'" style="background:'+c+'">'+v+(v<=0?" · agotado":v<=3?" · bajo":"")+'</span>'}}},
+ mecanicos:{t:"Mecánicos",pk:"id",f:[
+  {k:"id",l:"ID",n:1},{k:"nombre",l:"Nombre(s)",max:50},{k:"ap",l:"Apellido paterno",max:50},{k:"am",l:"Apellido materno",max:50},
+  {k:"celular",l:"Celular",max:10,opt:1},{k:"disponible",l:"Disponible",o:function(){return[["Sí","Sí"],["No","No"]]}}],
+  guard:function(r){return D.servicios.some(function(s){return String(s.mecanico)===String(r.id)})?"El mecánico tiene servicios asignados.":""},
+  show:{disponible:function(v){return'<span class="badge" style="background:'+(v==="Sí"?"var(--green)":"var(--red)")+'">'+v+'</span>'}}},
+ servicios:{t:"Servicios",pk:"id",auto:1,f:[
+  {k:"matricula",l:"Vehículo",n:1,o:function(){return D.vehiculos.map(function(v){return[v.matricula,v.matricula+" · "+(v.modelo||"")+" ("+cname(v.dni)+")"]})}},
+  {k:"mecanico",l:"Mecánico",n:1,o:function(){return D.mecanicos.filter(function(m){return m.disponible==="Sí"}).map(function(m){return[m.id,m.nombre+" "+m.ap]})}},
+  {k:"descripcion",l:"Descripción del trabajo",max:120},{k:"mano",l:"Mano de obra (MXN)",n:1,zero:1},
+  {k:"repuesto",l:"Refacción (opcional)",n:1,opt:1,o:function(){return[["","Ninguna"]].concat(D.repuestos.map(function(r){return[r.id,r.nombre+" ("+r.existencia+" disp.)"]}))}},
+  {k:"cant",l:"Cantidad",n:1,opt:1}],
+  show:{matricula:function(v){var x=find("vehiculos","matricula",v);return v+" · "+(x?x.modelo:"")},mecanico:mname,mano:mxn,
+   repuesto:function(v,r){var x=find("repuestos","id",v);return x?esc(x.nombre)+" × "+r.cant:"—"},
+   estado:function(v){var c={Pendiente:"var(--blue)","En proceso":"var(--yellow)",Terminado:"var(--green)"}[v];return'<span class="badge'+(v==="En proceso"?" y":"")+'" style="background:'+c+'">'+v+'</span>'}},
+  cols:["id","fecha","matricula","mecanico","descripcion","mano","repuesto","estado"]},
+ facturas:{t:"Facturas",pk:"id",ro:1,f:[],cols:["id","dni","iva","total","dolar"],
+  show:{dni:function(v){return cname(v)},iva:mxn,total:mxn,dolar:function(v){return"US$ "+Number(v).toFixed(2)}}}
+};
+var LBL={id:"Folio",fecha:"Fecha",estado:"Estado",total:"Total",iva:"IVA",dolar:"Dólares",dni:"Cliente"};
+function label(m,k){var f=M[m].f.filter(function(x){return x.k===k})[0];return f?f.l:(LBL[k]||k)}
+
+function nav(){var r=hash();$("nav").innerHTML=[["inicio","Resumen"]].concat(Object.keys(M).filter(function(m){return acc(m)!==""}).map(function(m){return[m,M[m].t]})).map(function(x){return'<a href="#'+x[0]+'" class="'+(r===x[0]?"on":"")+'">'+x[1]+'</a>'}).join("")}
+function hash(){var h=location.hash.slice(1);return h&&(h==="inicio"||(M[h]&&acc(h)!==""))?h:"inicio"}
+
+function home(){
+ var low=D.repuestos.filter(function(r){return r.existencia<=3}),pend=D.servicios.filter(function(s){return s.estado!=="Terminado"});
+ return'<h1>Resumen del taller</h1><p class="sub">Clientes, vehículos, inventario y servicios en un solo lugar.</p>'+
+ '<div class="stats"><div class="stat" style="background:var(--red)"><b>'+D.clientes.length+'</b>Clientes</div><div class="stat y" style="background:var(--yellow)"><b>'+D.vehiculos.length+'</b>Vehículos</div><div class="stat" style="background:var(--blue)"><b>'+pend.length+'</b>Servicios abiertos</div><div class="stat" style="background:var(--green)"><b>'+low.length+'</b>Refacciones con poca existencia</div></div>'+
+ '<div class="panel"><h2>Refacciones por reponer</h2>'+(low.length?low.map(function(r){return"<div>"+esc(r.nombre)+": "+M.repuestos.show.existencia(r.existencia)+"</div>"}).join(""):"Todo el inventario está en nivel normal.")+'</div>'+
+ '<div class="panel"><h2>Servicios abiertos</h2>'+(pend.length?pend.map(function(s){return"<div>#"+s.id+" · "+esc(s.descripcion)+" · "+M.servicios.show.estado(s.estado)+"</div>"}).join(""):"No hay servicios abiertos.")+'</div>'}
+
+var q="";
+function list(m){
+ var d=M[m],cols=d.cols||d.f.map(function(f){return f.k}),w=acc(m)==="rw"&&!d.ro,rows=D[m].filter(function(r){return JSON.stringify(r).toLowerCase().indexOf(q.toLowerCase())>-1});
+ var h='<h1>'+d.t+'</h1><p class="sub">'+(w?"Puedes registrar, editar y eliminar.":"Tu rol solo permite consultar.")+'</p><div class="bar"><input class="search" id="q" placeholder="Buscar…" aria-label="Buscar" value="'+esc(q)+'">'+(w&&!d.ro?'<button class="btn" data-new="'+m+'">Registrar</button>':"")+'</div>';
+ h+='<div class="wrap"><table><thead><tr>'+cols.map(function(c){return"<th>"+label(m,c)+"</th>"}).join("")+"<th></th></tr></thead><tbody>";
+ rows.forEach(function(r){
+  h+="<tr>"+cols.map(function(c){var s=d.show&&d.show[c];return"<td>"+(s?s(r[c],r):esc(r[c]))+"</td>"}).join("")+"<td style='white-space:nowrap;text-align:right'>";
+  if(m==="servicios"&&acc(m)!==""){
+   if(r.estado==="Pendiente")h+='<button class="btn sm" data-st="'+r.id+'">Iniciar</button> ';
+   else if(r.estado==="En proceso")h+='<button class="btn sm" data-st="'+r.id+'">Terminar</button> ';
+   else if(!find("facturas","servicio",r.id)&&acc("facturas")==="rw")h+='<button class="btn sm red" data-bill="'+r.id+'">Facturar</button> ';
+  }
+  if(w&&m!=="servicios")h+='<button class="btn ghost sm" data-edit="'+r[d.pk]+'" data-m="'+m+'">Editar</button> ';
+  if(w)h+='<button class="btn ghost sm" data-del="'+r[d.pk]+'" data-m="'+m+'">Eliminar</button>';
+  h+="</td></tr>"});
+ h+="</tbody></table>"+(rows.length?"":'<div class="empty">Sin registros. Usa “Registrar” para agregar el primero.</div>')+"</div>";
+ return h}
+
+function render(){nav();var r=hash();$("app").innerHTML=r==="inicio"?home():list(r);var s=$("q");if(s)s.oninput=function(){q=s.value;var p=s.selectionStart;render();var n=$("q");n.focus();n.setSelectionRange(p,p)}}
+
+var cur=null;
+function open(m,key){
+ var d=M[m],r=key==null?null:find(m,d.pk,key);cur={m:m,key:key};
+ $("dt").textContent=(r?"Editar ":"Registrar ")+d.t.toLowerCase();$("err").textContent="";
+ $("fields").innerHTML=d.f.filter(function(f){return!(d.auto&&f.k===d.pk)}).map(function(f){
+  var v=r?r[f.k]:"",id="f_"+f.k,inp;
+  if(f.o)inp='<select id="'+id+'">'+f.o().map(function(o){return'<option value="'+esc(o[0])+'"'+(String(o[0])===String(v)?" selected":"")+">"+esc(o[1])+"</option>"}).join("")+"</select>";
+  else inp='<input id="'+id+'" '+(f.n?'type="number" min="0"':'maxlength="'+f.max+'"')+' value="'+esc(v)+'"'+(r&&f.k===d.pk?" readonly":"")+'>';
+  return'<div class="fld"><label for="'+id+'">'+f.l+(f.opt?" (opcional)":"")+"</label>"+inp+"</div>"}).join("");
+ $("dlg").showModal()}
+
+async function submit(e){
+ e.preventDefault();var d=M[cur.m],o={},er="";
+ d.f.forEach(function(f){var el=$("f_"+f.k);if(!el||er)return;var v=el.value.trim();
+  if(!v&&!f.opt){er="Completa “"+f.l+"”.";return}
+  if(f.n&&v!==""){var n=Number(v);if(!Number.isInteger(n)&&f.k!=="mano"||n<0||(n===0&&!f.zero)){er="“"+f.l+"” debe ser un número válido mayor a "+(f.zero?"o igual a ":"")+"cero.";return}if(f.top&&n>f.top){er="“"+f.l+"” no puede superar "+f.top+".";return}v=n}
+  if(f.max&&String(v).length>f.max){er="“"+f.l+"” admite máximo "+f.max+" caracteres.";return}
+  o[f.k]=v});
+ if(!er&&cur.m==="clientes"&&!/^\d{5}$/.test(o.cp))er="El código postal debe tener 5 dígitos.";
+ if(!er&&cur.m==="vehiculos"&&!find("clientes","dni",o.dni))er="El cliente propietario no existe.";
+ if(!er&&cur.key==null&&!d.auto&&find(cur.m,d.pk,o[d.pk]))er="Ya existe un registro con esa clave.";
+ if(!er&&cur.m==="servicios"){
+  if(o.repuesto!==""&&o.repuesto!==undefined){var rp=find("repuestos","id",o.repuesto);if(!o.cant)er="Indica la cantidad de la refacción.";
+   else if(rp.existencia<o.cant)er="Existencia insuficiente: solo hay "+rp.existencia+" de “"+rp.nombre+"”.";
+   else if(!online)rp.existencia-=o.cant}else{o.repuesto=null;o.cant=0}}
+ if(er){$("err").textContent=er;return}
+
+ if(online){
+  try{
+   var payload=Object.assign({},o);
+   if(cur.m==="servicios"&&payload.repuesto==="")payload.repuesto=null;
+   if(cur.key==null)await apiReq("/"+cur.m,{method:"POST",body:JSON.stringify(payload)});
+   else await apiReq("/"+cur.m+"/"+cur.key,{method:"PUT",body:JSON.stringify(payload)});
+   $("dlg").close();await syncFromApi();toast("Guardado en PostgreSQL");return;
+  }catch(err){$("err").textContent=err.message;return;}
+ }
+
+ if(cur.key==null){if(d.auto){o[d.pk]=D[cur.m].reduce(function(a,x){return Math.max(a,x[d.pk])},0)+1;o.fecha=new Date().toISOString().slice(0,10);o.estado="Pendiente"}D[cur.m].push(o)}
+ else Object.assign(find(cur.m,d.pk,cur.key),o);
+ save();$("dlg").close();render();toast("Guardado")}
+
+document.addEventListener("click",async function(e){
+ var t=e.target,ds=t.dataset;
+ if(ds.new)open(ds.new,null);
+ if(ds.edit!==undefined)open(ds.m,ds.edit);
+ if(ds.del!==undefined){
+  var d=M[ds.m],r=find(ds.m,d.pk,ds.del),g=d.guard&&d.guard(r);if(g){toast(g);return}
+  if(confirm("¿Eliminar este registro?")){
+   if(online){
+    try{await apiReq("/"+ds.m+"/"+ds.del,{method:"DELETE"});await syncFromApi();toast("Eliminado");return;}
+    catch(err){toast(err.message);return;}
+   }
+   D[ds.m]=D[ds.m].filter(function(x){return x!==r});save();render();toast("Eliminado");
+  }
+ }
+ if(ds.st){
+  if(online){
+   try{await apiReq("/servicios/"+ds.st+"/estado",{method:"PATCH"});await syncFromApi();toast("Estado actualizado");return;}
+   catch(err){toast(err.message);return;}
+  }
+  var s=find("servicios","id",ds.st);s.estado=s.estado==="Pendiente"?"En proceso":"Terminado";save();render();toast("Servicio "+s.estado.toLowerCase());
+ }
+ if(ds.bill){
+  if(online){
+   try{await apiReq("/servicios/"+ds.bill+"/facturar",{method:"POST"});await syncFromApi();location.hash="facturas";toast("Factura generada");return;}
+   catch(err){toast(err.message);return;}
+  }
+  var s=find("servicios","id",ds.bill),v=find("vehiculos","matricula",s.matricula),sub=Number(s.mano),iva=+(sub*IVA).toFixed(2),tot=sub+iva;
+  D.facturas.push({id:D.facturas.length+1,servicio:s.id,dni:v.dni,iva:iva,total:tot,dolar:+(tot/TC).toFixed(2)});save();location.hash="facturas";toast("Factura generada");
+ }
+});
+$("frm").addEventListener("submit",submit);
+$("cancel").onclick=function(){$("dlg").close()};
+$("role").onchange=function(){role=this.value;if(M[hash()]===undefined&&hash()!=="inicio")location.hash="inicio";q="";render()};
+window.addEventListener("hashchange",function(){q="";render()});
+render();
+syncFromApi();
+</script>
+</body>
+</html>
